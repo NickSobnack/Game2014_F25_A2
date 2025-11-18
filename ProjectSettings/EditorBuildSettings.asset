@@ -6,9 +6,21 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/GameScene.unity
+    path: Assets/Scenes/MainMenuScene.unity
+    guid: c8e750b9d39608d4d8358bca4390b995
+  - enabled: 1
+    path: Assets/Scenes/LevelSelectScene.unity
+    guid: dbd0f1a35052e0c43ba0bf0f91c1ad7d
+  - enabled: 1
+    path: Assets/Scenes/Level1Scene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Level2Scene.unity
+    guid: afa460947dc909646b631d5e9afe3084
+  - enabled: 1
+    path: Assets/Scenes/Level3Scene.unity
+    guid: 002d04e7d7c74d34cb2f7710bf902346
   m_configObjects:
-    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 65a89630f80f044ae9999980a796f720, type: 2}
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 0803e0e12f64748469e25bb1870c82af, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
