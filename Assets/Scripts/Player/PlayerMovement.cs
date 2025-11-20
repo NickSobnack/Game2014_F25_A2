@@ -59,5 +59,9 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
     }
 
+    public Vector3 GetFootPosition()
+    {
+        return groundPoint.position + Vector3.up * 0.2f;
+    }
 
 }
