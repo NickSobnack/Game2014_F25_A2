@@ -180,7 +180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1559492740567651025, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
       propertyPath: jumpForce
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3014337387745214305, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
       propertyPath: m_LocalScale.x
