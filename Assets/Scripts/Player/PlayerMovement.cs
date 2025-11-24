@@ -58,18 +58,14 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            // Jump, Fall
-            if (rb.linearVelocity.y >= 0f)
+            if (!isJumping && rb.linearVelocity.y > 0f)
             {
-                if (!isJumping)
-                { 
-                    isJumping = true;
-                    animator.SetInteger("State", 2);
-                }
+                isJumping = true;
+                animator.SetInteger("State", 2); // Jump once
             }
-            else
+            else if (rb.linearVelocity.y < 0f)
             {
-                animator.SetInteger("State", 3);
+                animator.SetInteger("State", 3); // Fall
             }
         }
     }
