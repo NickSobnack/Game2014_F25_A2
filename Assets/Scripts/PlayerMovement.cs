@@ -24,7 +24,6 @@ public class PlayerMovement : MonoBehaviour
         moveAction = inputActions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();    
-
     }
     
     private void Update()
@@ -56,16 +55,17 @@ public class PlayerMovement : MonoBehaviour
 
             isJumping = false;
         }
+        // Jump, Fall
         else
         {
             if (!isJumping && rb.linearVelocity.y > 0f)
             {
                 isJumping = true;
-                animator.SetInteger("State", 2); // Jump once
+                animator.SetInteger("State", 2); 
             }
             else if (rb.linearVelocity.y < 0f)
             {
-                animator.SetInteger("State", 3); // Fall
+                animator.SetInteger("State", 3);
             }
         }
     }

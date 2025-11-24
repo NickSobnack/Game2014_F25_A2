@@ -20,6 +20,5 @@ public class Plank : MonoBehaviour
             boxCollider.enabled = true;
         else
             boxCollider.enabled = false;
-            
     }
 }
