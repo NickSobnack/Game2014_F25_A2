@@ -10,12 +10,16 @@ public class EnemyAI : MonoBehaviour
     public float moveSpeed = 2f;
     public float distanceToPoint = 0.1f; // Distance to consider point as 'reached'.
     public float waitTime = 2f; // Time to wait at each point.
+    public float maxChaseDistance = 8f; // Max distance away from patrol point before returning to patrol mode.
 
     private float waitTimer = 0f;
-    private bool isWaiting = false;
     private int currentPointIndex = 0;
     private int direction = 1; // 1 = forward, -1 = backward
+    private bool isWaiting = false;
+    private bool isChasing = false;
 
+    private Transform player;
+    private Vector3 closestPatrolPoint;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
 
@@ -32,10 +36,10 @@ public class EnemyAI : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    // Handles waiting logic and point switching.
+    // Moves to and wait at patrol points. If chasing and gets too far from patrol point, stops and return to patrol mode.
     void Update()
     {
-        if (isWaiting)
+        if (isWaiting && !isChasing)
         {
             waitTimer -= Time.deltaTime;
             if (waitTimer <= 0f)
@@ -44,12 +48,27 @@ public class EnemyAI : MonoBehaviour
                 MoveToNextPoint();
             }
         }
+
+        if (isChasing && player != null)
+        {
+            float distanceFromPatrol = Vector3.Distance(transform.position, closestPatrolPoint);
+            if (distanceFromPatrol > maxChaseDistance)
+            {
+                isChasing = false;
+                player = null;
+                isWaiting = false;
+            }
+        }
     }
 
-    // Applies physics based movement when moving in FixedUpdate.
+    // If chasing, move towards player else if patrolling, move towards current patrol point.
     void FixedUpdate()
     {
-        if (!isWaiting)
+        if (isChasing && player != null)
+        {
+            ChasePlayer();
+        }
+        else if (!isWaiting)
         {
             Patrol();
         }
@@ -59,7 +78,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    // Move the enemy towards the current patrol point and flips sprite based on direction.
+    // Moves the enemy towards the current patrol point.
     void Patrol()
     {
         Vector3 targetPoint = patrolPoints[currentPointIndex];
@@ -95,5 +114,53 @@ public class EnemyAI : MonoBehaviour
             currentPointIndex = 1;
             direction = 1;
         }
+    }
+    
+    // Chases the player if within detection range.
+    void ChasePlayer()
+    {
+        Vector3 directionVector = player.position - transform.position;
+        Vector2 moveDir = directionVector.normalized;
+        rb.linearVelocity = moveDir * moveSpeed;
+
+        FlipSprite(rb.linearVelocity.x);
+    }
+
+    // If player enters detection range, start chasing and records closest patrol point.
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            player = other.transform;
+            isChasing = true;
+            closestPatrolPoint = GetClosestPatrolPoint();
+        }
+    }
+
+    // Finds the closest patrol point to the enemy's current position.
+    Vector3 GetClosestPatrolPoint()
+    {
+        Vector3 closest = patrolPoints[0];
+        float minDistance = Vector3.Distance(transform.position, closest);
+
+        foreach (var point in patrolPoints)
+        {
+            float distance = Vector3.Distance(transform.position, point);
+            if (distance < minDistance)
+            {
+                minDistance = distance;
+                closest = point;
+            }
+        }
+        return closest;
+    }
+
+    // Helper method that flips the sprite based on the direction it's facing.
+    void FlipSprite(float xVelocity)
+    {
+        if (xVelocity < -0.01f)
+            spriteRenderer.flipX = false;
+        else if (xVelocity > 0.01f)
+            spriteRenderer.flipX = true;
     }
 }
