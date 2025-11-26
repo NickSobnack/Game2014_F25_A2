@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Base enemy AI script that handles enemies patrol movement between set points in a ping-pong pattern.
-
 public class EnemyAI : MonoBehaviour
 {
     [Header("Patrol Settings")]
@@ -127,6 +126,7 @@ public class EnemyAI : MonoBehaviour
     }
 
     // If player enters detection range, start chasing and records closest patrol point.
+    // Uses child collider as trigger for detection.
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
