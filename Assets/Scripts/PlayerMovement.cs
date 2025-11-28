@@ -86,7 +86,7 @@ public class PlayerMovement : MonoBehaviour
     {
         float yAxisValue = screenJoystick.InputDirection.y + moveAction.ReadValue<Vector2>().y;
 
-        if (isGrounded && yAxisValue > .7f) // Higher than deadzone set under joystick settings.
+        if (isGrounded && yAxisValue > .7f && rb.linearVelocityY <= 0) // Higher than deadzone set under joystick settings.
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
