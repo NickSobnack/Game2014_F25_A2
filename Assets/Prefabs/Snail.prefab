@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 5164686297844905699}
   - component: {fileID: 5719010576552955611}
   - component: {fileID: 4079330507491385573}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Snail
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

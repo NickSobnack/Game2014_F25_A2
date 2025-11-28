@@ -1,4 +1,4 @@
-using System.Collections.Generic;  
+using System.Collections.Generic;
 using UnityEngine;
 
 // Base enemy AI script that handles enemies patrol movement between set points in a ping-pong pattern.
@@ -17,10 +17,14 @@ public class EnemyAI : MonoBehaviour
     private bool isWaiting = false;
     private bool isChasing = false;
 
-    private Transform player;
+    PlayerMovement player;
     private Vector3 closestPatrolPoint;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
+
+    private bool isPlayerSeen = false;
+    private bool LOS = false;
+    [SerializeField] LayerMask layerMask;
 
     void Start()
     {
@@ -33,9 +37,11 @@ public class EnemyAI : MonoBehaviour
 
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        player = FindObjectOfType<PlayerMovement>();
     }
 
     // Moves to and wait at patrol points. If chasing and gets too far from patrol point, stops and return to patrol mode.
+    // Checks for line of sight to player when in detection range but cannot see through obstacles or from behind.
     void Update()
     {
         if (isWaiting && !isChasing)
@@ -58,12 +64,28 @@ public class EnemyAI : MonoBehaviour
                 isWaiting = false;
             }
         }
+
+        if (isPlayerSeen && player != null)
+        {
+            RaycastHit2D hit = Physics2D.Linecast(transform.position, player.transform.position, layerMask);
+
+            Vector2 playerDirection = player.transform.position - transform.position;
+            bool isLookingAtPlayer = (playerDirection.x > 0 && transform.localScale.x < 0) || (playerDirection.x < 0 && transform.localScale.x > 0);
+
+            LOS = hit.collider != null && hit.collider.name == "Player" && isLookingAtPlayer;
+
+            if (LOS)
+            {
+                isChasing = true;
+                closestPatrolPoint = GetClosestPatrolPoint();
+            }
+        }
     }
 
     // If chasing, move towards player else if patrolling, move towards current patrol point.
     void FixedUpdate()
     {
-        if (isChasing && player != null)
+        if (isChasing && player != null && LOS)
         {
             ChasePlayer();
         }
@@ -86,9 +108,9 @@ public class EnemyAI : MonoBehaviour
         rb.linearVelocity = moveDir * moveSpeed;
 
         if (rb.linearVelocity.x < -0.01f)
-            spriteRenderer.flipX = false;   
+            spriteRenderer.flipX = false;
         else if (rb.linearVelocity.x > 0.01f)
-            spriteRenderer.flipX = true;    
+            spriteRenderer.flipX = true;
 
         if (Vector3.Distance(transform.position, targetPoint) < distanceToPoint)
         {
@@ -114,27 +136,15 @@ public class EnemyAI : MonoBehaviour
             direction = 1;
         }
     }
-    
+
     // Chases the player if within detection range.
     void ChasePlayer()
     {
-        Vector3 directionVector = player.position - transform.position;
+        Vector3 directionVector = player.transform.position - transform.position;
         Vector2 moveDir = directionVector.normalized;
         rb.linearVelocity = moveDir * moveSpeed;
 
         FlipSprite(rb.linearVelocity.x);
-    }
-
-    // If player enters detection range, start chasing and records closest patrol point.
-    // Uses child collider as trigger for detection.
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            player = other.transform;
-            isChasing = true;
-            closestPatrolPoint = GetClosestPatrolPoint();
-        }
     }
 
     // Finds the closest patrol point to the enemy's current position.
@@ -162,5 +172,41 @@ public class EnemyAI : MonoBehaviour
             spriteRenderer.flipX = false;
         else if (xVelocity > 0.01f)
             spriteRenderer.flipX = true;
+    } 
+    
+    // If player enters detection range, start chasing and records closest patrol point.
+    // Uses child collider as trigger for detection.
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            player = other.GetComponent<PlayerMovement>();
+            if (player != null)
+            {
+                isPlayerSeen = true;
+                closestPatrolPoint = GetClosestPatrolPoint();
+            }
+        }
+    }
+
+    // When player exits detection range, stop chasing.
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            player = null;
+            LOS = false;
+            isChasing = false;
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Color drawColor = (LOS) ? Color.green : Color.red;
+
+        if (isPlayerSeen && player != null)
+        {
+            Debug.DrawLine(transform.position, player.transform.position, drawColor);
+        }
     }
 }

@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 4375918653911269047}
   - component: {fileID: 3462263142057324147}
   - component: {fileID: 3639572386535611500}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BlackBoar
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

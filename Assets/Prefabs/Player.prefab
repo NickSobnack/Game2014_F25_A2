@@ -45,9 +45,9 @@ GameObject:
   - component: {fileID: 1559492740567651025}
   - component: {fileID: 4374198756065254912}
   - component: {fileID: 3083596340771985837}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -162,16 +162,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  speed: 10
-  jumpForce: 4
-  maxSpeed: 10
   groundPoint: {fileID: 6334815205383880790}
   groundMask:
     serializedVersion: 2
     m_Bits: 64
   spriteRenderer: {fileID: 3625803787129673814}
   screenJoystick: {fileID: 0}
+  speed: 10
+  maxSpeed: 10
+  jumpForce: 4
   isGrounded: 0
+  isJumping: 0
 --- !u!50 &4374198756065254912
 Rigidbody2D:
   serializedVersion: 5

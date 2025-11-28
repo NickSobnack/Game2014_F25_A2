@@ -80,9 +80,9 @@ GameObject:
   - component: {fileID: 5835766447252937123}
   - component: {fileID: 7106587805356510856}
   - component: {fileID: 5898243612833756233}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: WhiteBoar
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -80,9 +80,9 @@ GameObject:
   - component: {fileID: 3127865945213477711}
   - component: {fileID: 4830593781801591257}
   - component: {fileID: 1887828989552186788}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BrownBoar
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
