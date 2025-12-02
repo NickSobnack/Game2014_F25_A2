@@ -1302,9 +1302,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 5
-        y: 84
+        y: 101
         width: 4
-        height: 24
+        height: 7
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -1891,6 +1891,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Base-01_81
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 83
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff5a320461ceff047ae009b45a4fce92
+      internalID: 383322091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1987,6 +2009,7 @@ TextureImporter:
       Base-01_79: -1791232721
       Base-01_8: 2095075335
       Base-01_80: -2101471818
+      Base-01_81: 383322091
       Base-01_9: 693525526
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
