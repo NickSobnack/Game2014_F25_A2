@@ -31,11 +31,11 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject); 
         }
     }
-
     void Start()
     {
         FindTextComponents();
         currentTime = startTime;
+        SceneManager.sceneLoaded += OnSceneLoaded;
         UpdateUI();
     }
 
@@ -81,5 +81,10 @@ public class GameManager : MonoBehaviour
         timerText = GameObject.Find("Timer")?.GetComponent<TMP_Text>();
         scoreText = GameObject.Find("Score")?.GetComponent<TMP_Text>();
         livesText = GameObject.Find("Lives")?.GetComponent<TMP_Text>();
+    }
+
+    void OnLevelLoad(Scene scene, LoadSceneMode mode)
+    {
+        currentTime = startTime;
     }
 }
