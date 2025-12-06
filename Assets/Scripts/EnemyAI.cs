@@ -5,7 +5,7 @@ using UnityEngine;
 public class EnemyAI : MonoBehaviour
 {
     [Header("Patrol Settings")]
-    public List<Vector3> patrolPoints = new List<Vector3>(); // Assign in inspector, placed point in scene will be the first patrol point.
+    public List<Vector3> patrolPoints = new List<Vector3>(); // Assign in inspector.
     public float moveSpeed = 2f;
     public float distanceToPoint = 0.1f; // Distance to consider point as 'reached'.
     public float waitTime = 2f; // Time to wait at each point.
