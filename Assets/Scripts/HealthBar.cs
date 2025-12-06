@@ -53,6 +53,12 @@ public class HealthBar : MonoBehaviour
         healthBar.value = maxHealth;
     }
 
+    public int CurrentLives
+    {
+        get { return currentLives; }
+    }
+
+
     void GameOver()
     {
         Debug.Log("Game over!");
