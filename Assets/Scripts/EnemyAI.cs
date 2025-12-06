@@ -70,9 +70,10 @@ public class EnemyAI : MonoBehaviour
             RaycastHit2D hit = Physics2D.Linecast(transform.position, player.transform.position, layerMask);
 
             Vector2 playerDirection = player.transform.position - transform.position;
-            bool isLookingAtPlayer = (playerDirection.x > 0 && transform.localScale.x < 0) || (playerDirection.x < 0 && transform.localScale.x > 0);
+            bool isLookingAtPlayer = (playerDirection.x > 0 && spriteRenderer.flipX)
+                      || (playerDirection.x < 0 && !spriteRenderer.flipX);
 
-            LOS = hit.collider != null && hit.collider.name == "Player" && isLookingAtPlayer;
+            LOS = hit.collider != null && hit.collider.CompareTag("Player") && isLookingAtPlayer;
 
             if (LOS)
             {

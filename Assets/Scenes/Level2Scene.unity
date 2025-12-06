@@ -137,11 +137,11 @@ PrefabInstance:
       objectReference: {fileID: 1480411328}
     - target: {fileID: 3014337387745214305, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6.61
+      value: 4.69
       objectReference: {fileID: 0}
     - target: {fileID: 3014337387745214305, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.17
+      value: 7.83
       objectReference: {fileID: 0}
     - target: {fileID: 3014337387745214305, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -16471,7 +16471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 526826014}
   m_Layer: 0
-  m_Name: ------------------- Props -------------------
+  m_Name: --- Props ---
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16629,11 +16629,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: layerMask.m_Bits
-      value: 192
+      value: 128
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.data[0].x
@@ -16643,9 +16643,21 @@ PrefabInstance:
       propertyPath: patrolPoints.Array.data[0].y
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: patrolPoints.Array.data[1].x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: patrolPoints.Array.data[1].y
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 3606333050977399858, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: m_Name
       value: Bee
+      objectReference: {fileID: 0}
+    - target: {fileID: 3922752232603967829, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4960778564211332740, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17305,7 +17317,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1764486811}
   m_Layer: 0
-  m_Name: ------------------- Level -------------------
+  m_Name: --- Level ---
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
