@@ -157,11 +157,11 @@ public class PlayerMovement : MonoBehaviour
         {
             hit = Physics2D.CircleCast(pos, 0.2f, backwardCheck, 0.3f, groundMask);
         }
-        else 
+        else
         {
             hit = Physics2D.CircleCast(pos, 0.2f, Vector2.down, 0.3f, groundMask);
         }
-    
+
         if (hit.collider != null)
         {
             incline = Mathf.Abs(Vector2.Dot(hit.normal, Vector2.up));
@@ -170,8 +170,13 @@ public class PlayerMovement : MonoBehaviour
         {
             incline = 0;
         }
-    
-        isGrounded = hit.collider != null;
+        
+        hit = Physics2D.CircleCast(pos, 0.3f, Vector2.down, 0.2f, groundMask);
+        
+        if (hit.collider != null)
+            isGrounded = true;
+        else 
+            isGrounded = false;
     }
 
 }
