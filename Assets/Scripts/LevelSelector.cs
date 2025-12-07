@@ -54,7 +54,7 @@ public class LevelSelector : MonoBehaviour
 
     private void PlayCurrentLevel()
     {
-        // Load by button name which corresponds to scene name.
-        string sceneName = levelButtons[currentIndex].name;
+        string sceneName = levelButtons[currentIndex].name; 
+        SceneManager.LoadScene(sceneName);
     }
 }
