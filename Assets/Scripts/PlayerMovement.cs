@@ -25,7 +25,9 @@ public class PlayerMovement : MonoBehaviour
     public bool isGrounded;
     public bool isJumping = false;
     private float stickX;
+    private float stickY;
     private float incline;
+    private bool isDead = false;
     
     void Start()
     {
@@ -33,18 +35,17 @@ public class PlayerMovement : MonoBehaviour
         state = Animator.StringToHash("State");
         moveAction = inputActions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();    
+        animator = GetComponent<Animator>();
     }
     
     private void Update()
     {
         AnimationStateController();
     }
-
-    // Update is called once per frame
+    
     void FixedUpdate()
     {
-        stickX = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().x;
+        PollInput();
         HandleGroundCollision();
         Move();
         Jump();
@@ -107,11 +108,23 @@ public class PlayerMovement : MonoBehaviour
 
     void Jump()
     {
-        float yAxisValue = screenJoystick.InputDirection.y + moveAction.ReadValue<Vector2>().y;
-
-        if (isGrounded && yAxisValue > .7f && rb.linearVelocityY <= 0) // Higher than deadzone set under joystick settings.
+        if (isGrounded && stickY > .7f && rb.linearVelocityY <= 0) // Higher than deadzone set under joystick settings.
         {
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        }
+    }
+
+    void PollInput()
+    {
+        if (!isDead)
+        {
+            stickY = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().y;
+            stickX = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().x;
+        }
+        else
+        {
+            stickY = 0;
+            stickX = 0;
         }
     }
 
@@ -177,6 +190,12 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = true;
         else 
             isGrounded = false;
+    }
+
+    public void PlayerDeath()
+    {
+        isDead = true;
+        animator.SetTrigger("Death");
     }
 
 }
