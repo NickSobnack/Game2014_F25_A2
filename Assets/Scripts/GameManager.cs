@@ -18,9 +18,7 @@ public class GameManager : MonoBehaviour
     private int currentLives;
 
     private int score = 0;
-
-    [SerializeField] private PlayerMovement playerMovement;
-
+    
     void Awake()
     {
         // Singleton setup
@@ -42,11 +40,7 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
         UpdateUI(); 
         
-        CollectibleSpawner[] spawners = FindObjectsOfType<CollectibleSpawner>();
-        foreach (var spawner in spawners)
-        {
-            spawner.SpawnCluster();
-        }
+        StartLevel();
     }
 
     void Update()
@@ -89,7 +83,18 @@ public class GameManager : MonoBehaviour
     
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        StartLevel();
+    }
+    
+    private void StartLevel()
+    {
         currentTime = startTime;
         UpdateUI();
+        
+        CollectibleSpawner[] spawners = FindObjectsOfType<CollectibleSpawner>();
+        foreach (var spawner in spawners)
+        {
+            spawner.SpawnCluster();
+        }
     }
 }

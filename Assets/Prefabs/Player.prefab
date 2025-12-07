@@ -372,7 +372,7 @@ MonoBehaviour:
   screenJoystick: {fileID: 0}
   speed: 10
   maxSpeed: 10
-  jumpForce: 4
+  jumpForce: 7
   walkableInclineDegrees: 50
   maxHealth: 50
   isGrounded: 0
