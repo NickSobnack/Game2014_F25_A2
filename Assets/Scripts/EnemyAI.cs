@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Base enemy AI script that handles enemies patrol movement between set points in a ping-pong pattern.
-public class EnemyAI : MonoBehaviour
+public class EnemyAI : MonoBehaviour, ICombatant
 {
     [Header("Patrol Settings")]
     public List<Vector3> patrolPoints = new List<Vector3>(); // Assign in inspector.
@@ -10,6 +10,9 @@ public class EnemyAI : MonoBehaviour
     public float distanceToPoint = 0.1f; // Distance to consider point as 'reached'.
     public float waitTime = 2f; // Time to wait at each point.
     public float maxChaseDistance = 8f; // Max distance away from patrol point before returning to patrol mode.
+    
+    [SerializeField] float currentHealth = 10;
+    [SerializeField] float maxHealth = 10;
 
     private float waitTimer = 0f;
     private int currentPointIndex = 0;
@@ -21,6 +24,8 @@ public class EnemyAI : MonoBehaviour
     private Vector3 closestPatrolPoint;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
+    private Collider2D bodyCollider;
+    private Collider2D detectionCollider;
 
     private bool isPlayerSeen = false;
     private bool LOS = false;
@@ -35,6 +40,7 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
+        detectionCollider = transform.GetChild(0).GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         player = FindObjectOfType<PlayerMovement>();
@@ -181,15 +187,48 @@ public class EnemyAI : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            player = other.GetComponent<PlayerMovement>();
-            if (player != null)
-            {
-                isPlayerSeen = true;
-                closestPatrolPoint = GetClosestPatrolPoint();
-            }
+           Attack(other.gameObject.GetComponent<ICombatant>());
         }
     }
 
+    public void HandleDetectionColliderEnter(Collider2D other)
+    {
+        player = other.GetComponent<PlayerMovement>();
+        if (player != null)
+        {
+            isPlayerSeen = true;
+            closestPatrolPoint = GetClosestPatrolPoint();
+        }
+    }
+
+    public void Attack(ICombatant other)
+    {
+        other.Hurt(3);
+    }
+    
+    public void Hurt(float damage = 10)
+    {
+        currentHealth -= damage;
+        if (currentHealth <= 0)
+            Death();
+    }
+    
+    public void Death()
+    {
+        Destroy(this.gameObject, 0.5f);
+        
+    }
+
+    public float GetCurrentHealth()
+    {
+        return currentHealth;
+    }
+    
+    public float GetMaxHealth()
+    {
+        return maxHealth;
+    }
+    
     // When player exits detection range, stop chasing.
     private void OnTriggerExit2D(Collider2D other)
     {
@@ -210,4 +249,6 @@ public class EnemyAI : MonoBehaviour
             Debug.DrawLine(transform.position, player.transform.position, drawColor);
         }
     }
+    
+    
 }

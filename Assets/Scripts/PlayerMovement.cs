@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     [SerializeField] private InputActionAsset inputActions;
     [SerializeField] private Transform groundPoint;
     [SerializeField] private LayerMask groundMask;
+    [SerializeField] private LayerMask enemyMask;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] JoystickController screenJoystick;
     [SerializeField] private float speed, maxSpeed, jumpForce;
@@ -253,20 +254,17 @@ public class PlayerMovement : MonoBehaviour, ICombatant
 
     void AttackDamage()
     {
-        RaycastHit2D hit;
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.useLayerMask = true;
+        filter.useTriggers = true;
+        filter.layerMask = enemyMask;
         
+        RaycastHit2D[] hit = new RaycastHit2D[1];
         Vector2 dir = spriteRenderer.flipX ? Vector2.left : Vector2.right;
-    
-        if (stickX > 0)
-        {
-            hit = Physics2D.CircleCast(transform.position, 0.5f, dir, 0.5f);
-        }
-        else
-        {
-            hit = Physics2D.CircleCast(transform.position, 0.5f, dir, 0.5f);
-        }
+        Physics2D.CircleCast(transform.position, 0.5f, dir, filter, hit, 0.5f);
         
-        // Continue form here //////////////////////////////////////////////////////////////////////////////////////
+        if (hit[0].collider != null)
+            hit[0].collider.GetComponent<ICombatant>().Hurt(5);
     }
 
     public void PollAttack()
@@ -274,10 +272,17 @@ public class PlayerMovement : MonoBehaviour, ICombatant
         attackPolled = true;
     }
     
-    public void Hurt()
+    public void Hurt(float damage)
     {
         isHurt = true;
         animator.SetTrigger(hurtHash);
+        currentHealth -= damage;
+        if (currentHealth <= 0)
+        {
+            isHurt = false;
+            Death();
+            return;
+        }
         StartCoroutine(HurtAnimationDelay());
     }
     

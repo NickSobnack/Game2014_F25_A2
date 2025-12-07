@@ -2,9 +2,7 @@
 
 public interface ICombatant
 {
-    public void Death();
-    public void Attack();
-    public void Hurt();
+    public void Hurt(float damage);
     public float GetCurrentHealth();
     public float GetMaxHealth();
 }
