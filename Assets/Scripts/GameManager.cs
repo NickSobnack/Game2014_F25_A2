@@ -5,11 +5,11 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager Instance; 
+    public static GameManager Instance;
 
-    TMP_Text timerText;
-    TMP_Text scoreText;
-    TMP_Text livesText;
+    public string ScoreText { get; private set; }
+    public string LivesText { get; private set; }
+    public string TimerText { get; private set; }
 
     public float startTime = 120f; 
     private float currentTime;
@@ -33,7 +33,6 @@ public class GameManager : MonoBehaviour
     }
     void Start()
     {
-        FindTextComponents();
         currentTime = startTime;
         SceneManager.sceneLoaded += OnSceneLoaded;
         UpdateUI();
@@ -55,36 +54,21 @@ public class GameManager : MonoBehaviour
 
     public void UpdateUI()
     {
-        if (timerText != null)
-        {
-            int minutes = Mathf.FloorToInt(currentTime / 60f);
-            int seconds = Mathf.FloorToInt(currentTime % 60f);
-            timerText.text = $"Timer: {minutes:00}:{seconds:00}";
-        }
-
-        if (scoreText != null)
-            scoreText.text = $"Score: {score}";
-
-        if (livesText != null && playerHealthBar != null)
-            livesText.text = $"Lives: {playerHealthBar.CurrentLives}";
+        int minutes = Mathf.FloorToInt(currentTime / 60f);
+        int seconds = Mathf.FloorToInt(currentTime % 60f);
+        TimerText = $"Timer: {minutes:00}:{seconds:00}";
+        ScoreText = $"Score: {score}";
+        LivesText = $"Lives: {playerHealthBar.CurrentLives}";
     }
 
-    // To persist across scenes.
+    public void DecrementLives()
+    {
+        playerHealthBar.LoseLife();
+    }
+    
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        FindTextComponents();
-        UpdateUI();
-    }
-
-    void FindTextComponents()
-    {
-        timerText = GameObject.Find("Timer")?.GetComponent<TMP_Text>();
-        scoreText = GameObject.Find("Score")?.GetComponent<TMP_Text>();
-        livesText = GameObject.Find("Lives")?.GetComponent<TMP_Text>();
-    }
-
-    void OnLevelLoad(Scene scene, LoadSceneMode mode)
-    {
         currentTime = startTime;
+        UpdateUI();
     }
 }

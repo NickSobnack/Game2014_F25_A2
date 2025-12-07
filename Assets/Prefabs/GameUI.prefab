@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5686005247553526229}
+  - component: {fileID: 1647067645877439397}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -39,6 +40,21 @@ RectTransform:
   m_AnchoredPosition: {x: 162.219, y: -198.99997}
   m_SizeDelta: {x: 3290.438, y: 1928}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1647067645877439397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794122906084915365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c573daa7ad5fd9498d693b984cfe14e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameUI
+  scoreText: {fileID: 6013104020912456663}
+  livesText: {fileID: 4822760107416027631}
+  timerText: {fileID: 7293188949090070531}
 --- !u!1 &7082055380591387804
 GameObject:
   m_ObjectHideFlags: 0

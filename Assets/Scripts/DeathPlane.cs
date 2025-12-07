@@ -52,6 +52,7 @@ public class DeathPlane : MonoBehaviour
 
     public void RespawnPlayer()
     {
+        GameManager.Instance.DecrementLives();
         player.transform.position = checkpoints[GetClosestCheckpoint()].transform.position;
         player.GetComponent<Rigidbody2D>().linearVelocity = Vector2.zero;
     }
