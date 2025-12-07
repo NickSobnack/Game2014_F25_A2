@@ -25,7 +25,6 @@ public class EnemyAI : MonoBehaviour, ICombatant
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private Collider2D bodyCollider;
-    private Collider2D detectionCollider;
 
     private bool isPlayerSeen = false;
     private bool LOS = false;
@@ -40,7 +39,7 @@ public class EnemyAI : MonoBehaviour, ICombatant
             return;
         }
 
-        detectionCollider = transform.GetChild(0).GetComponent<Collider2D>();
+        bodyCollider = gameObject.GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         player = FindObjectOfType<PlayerMovement>();
@@ -216,7 +215,6 @@ public class EnemyAI : MonoBehaviour, ICombatant
     public void Death()
     {
         Destroy(this.gameObject, 0.5f);
-        
     }
 
     public float GetCurrentHealth()

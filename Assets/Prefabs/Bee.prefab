@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6211803989635096602}
   - component: {fileID: 4312608276816099765}
+  - component: {fileID: 990881302796253075}
   m_Layer: 0
   m_Name: Detection Radius
   m_TagString: Untagged
@@ -68,6 +69,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 4
+--- !u!114 &990881302796253075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2785102806452281655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4baeb4ec7f1a7914ba4f1119bb477de2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Detection
 --- !u!1 &3606333050977399858
 GameObject:
   m_ObjectHideFlags: 0
@@ -107,6 +120,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8163429921801444860
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -152,6 +166,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_Sprite: {fileID: -1559950294, guid: 312ca0b28ad2c604f8d6c370a5b7c6b9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -161,7 +176,6 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!95 &1789795197034516695
 Animator:
@@ -262,6 +276,8 @@ MonoBehaviour:
   distanceToPoint: 0.1
   waitTime: 2
   maxChaseDistance: 8
+  currentHealth: 10
+  maxHealth: 10
   layerMask:
     serializedVersion: 2
     m_Bits: 0

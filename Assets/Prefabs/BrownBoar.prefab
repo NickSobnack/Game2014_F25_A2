@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5313274679424828142}
   - component: {fileID: 1339465324119947659}
+  - component: {fileID: 4091518460193452121}
   m_Layer: 0
   m_Name: Detection Radius
   m_TagString: Untagged
@@ -68,6 +69,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 4
+--- !u!114 &4091518460193452121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1405270465930499353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4baeb4ec7f1a7914ba4f1119bb477de2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Detection
 --- !u!1 &7222933164886810651
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,6 +301,8 @@ MonoBehaviour:
   distanceToPoint: 0.1
   waitTime: 2
   maxChaseDistance: 8
+  currentHealth: 10
+  maxHealth: 10
   layerMask:
     serializedVersion: 2
     m_Bits: 192
