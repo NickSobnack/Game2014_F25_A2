@@ -6,6 +6,7 @@ public class Platform : MonoBehaviour
 {
     public enum MoveType { Horizontal, Vertical, DiagonalRight, DiagonalLeft, Custom }
 
+    [Header("Platform Movement")]
     [SerializeField] MoveType movementType;
     [SerializeField] float speed = 5;
     [SerializeField] float distance = 5;

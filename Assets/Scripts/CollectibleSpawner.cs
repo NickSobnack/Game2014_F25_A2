@@ -10,6 +10,7 @@ public class CollectibleSpawner : MonoBehaviour
         DiagonalRight,
     }
 
+    [Header("Spawn Settings")]
     public GameObject collectiblePrefab;
     public int totalCollectibles = 50;      // Total collectibles per level.
     public int minClusterSize = 3;          // Min amount at a spawn node.
