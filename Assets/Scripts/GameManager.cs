@@ -35,7 +35,13 @@ public class GameManager : MonoBehaviour
     {
         currentTime = startTime;
         SceneManager.sceneLoaded += OnSceneLoaded;
-        UpdateUI();
+        UpdateUI(); 
+        
+        CollectibleSpawner[] spawners = FindObjectsOfType<CollectibleSpawner>();
+        foreach (var spawner in spawners)
+        {
+            spawner.SpawnCluster();
+        }
     }
 
     void Update()
