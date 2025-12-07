@@ -216,7 +216,8 @@ MonoBehaviour:
   speed: 10
   maxSpeed: 10
   jumpForce: 8
-  walkableInclineDegree: 50
+  walkableInclineDegrees: 50
+  maxHealth: 50
   isGrounded: 0
   isJumping: 0
 --- !u!50 &7043087106841379877
@@ -593,6 +594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51a0bc020bf101f46b66e61d34685e33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  character: {fileID: 1970377737126838877}
 --- !u!1 &5138770927673122983
 GameObject:
   m_ObjectHideFlags: 0
