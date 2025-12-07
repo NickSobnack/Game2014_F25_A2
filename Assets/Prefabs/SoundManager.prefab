@@ -1,4 +1,4 @@
-﻿%YAML 1.1
+%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1 &9061510171440135505
 GameObject:
@@ -47,24 +47,34 @@ MonoBehaviour:
   music:
   - intro: {fileID: 8300000, guid: eee97c5b133d563419a0ba6228f494ac, type: 3}
     loop: {fileID: 8300000, guid: 303585dc719e43c4c9bbe6e9fd9d81c7, type: 3}
+    sampleRateDivisor: 12
   - intro: {fileID: 8300000, guid: b2bafa87b5bdddb4f80961fc89fcabbc, type: 3}
     loop: {fileID: 8300000, guid: 26b3c2e0e1d28bc4c90b228fa09f08a6, type: 3}
+    sampleRateDivisor: 6
   - intro: {fileID: 8300000, guid: 62fb03345a8f90b40a490d6e561d761b, type: 3}
     loop: {fileID: 8300000, guid: eef86accf351ab34fabb25a495bb7a66, type: 3}
+    sampleRateDivisor: 4
   - intro: {fileID: 8300000, guid: c465ca9324bf02343ab39c150254c4da, type: 3}
     loop: {fileID: 8300000, guid: 3bff6c51df976af4cbb975102cbcc041, type: 3}
+    sampleRateDivisor: 8
   - intro: {fileID: 8300000, guid: b493b341470fedf4797b50f32fecc8bd, type: 3}
     loop: {fileID: 8300000, guid: c27e45ba536ee76449d046198b0ad156, type: 3}
+    sampleRateDivisor: 4
   - intro: {fileID: 8300000, guid: fa680ecc8f9e8614a8e27957a57465bf, type: 3}
     loop: {fileID: 8300000, guid: 17d531af88fed0346a71d01c9164b973, type: 3}
+    sampleRateDivisor: 4
   - intro: {fileID: 8300000, guid: e8bd92159f459694c9c426726339c0c4, type: 3}
     loop: {fileID: 8300000, guid: 98f82e63a5f31f64ea6f5182f071f4fd, type: 3}
+    sampleRateDivisor: 8
   - intro: {fileID: 8300000, guid: b954cf467d4d042468d312f6976e1f6f, type: 3}
     loop: {fileID: 8300000, guid: c3b3b090f46cd0042ba5505112532a53, type: 3}
+    sampleRateDivisor: 8
   - intro: {fileID: 8300000, guid: 9f038d708ab3a674cb426382759121c2, type: 3}
     loop: {fileID: 8300000, guid: b8df7015ff1e7a04fa4815c852568302, type: 3}
-  - intro: {fileID: 8300000, guid: 9f038d708ab3a674cb426382759121c2, type: 3}
-    loop: {fileID: 8300000, guid: b8df7015ff1e7a04fa4815c852568302, type: 3}
+    sampleRateDivisor: 4
+  - intro: {fileID: 8300000, guid: de026f78a3541234582795441129d447, type: 3}
+    loop: {fileID: 8300000, guid: fd665f8bc5d8985468dafdc9f9a0dd38, type: 3}
+    sampleRateDivisor: 4
   oneShot: []
   sceneSongIndex: 0
   volSFX: 0.75
