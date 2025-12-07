@@ -1,10 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using PinePie.SimpleJoystick;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, ICombatant
 {
     [SerializeField] private InputActionAsset inputActions;
     [SerializeField] private Transform groundPoint;
@@ -17,22 +18,40 @@ public class PlayerMovement : MonoBehaviour
     private InputAction moveAction;
     private Rigidbody2D rb;
     private Animator animator;
-    private int state;
+    private int stateHash;
+    private int deadHash;
+    private int attackHash;
+    private int hurtHash;
     Vector2 forwardCheck = (Vector2.down + Vector2.right).normalized;
     Vector2 backwardCheck = (Vector2.down + Vector2.left).normalized;
     private float  walkableCosine;
-
+    
+    [SerializeField] private float maxHealth = 50f;
+    private float currentHealth;
+    
     public bool isGrounded;
     public bool isJumping = false;
     private float stickX;
     private float stickY;
     private float incline;
     private bool isDead = false;
+    private bool isAttacking = false;
+    private bool isHurt = false;
+    private bool attackPolled = false;
+
+    void Awake()
+    {
+        currentHealth = maxHealth;
+    }
     
     void Start()
     {
+        
         walkableCosine = Mathf.Cos(Mathf.Deg2Rad * walkableInclineDegrees);
-        state = Animator.StringToHash("State");
+        stateHash = Animator.StringToHash("State");
+        deadHash = Animator.StringToHash("Dead");
+        hurtHash = Animator.StringToHash("Hurt");
+        attackHash = Animator.StringToHash("Attack");
         moveAction = inputActions.FindAction("Move");
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
@@ -59,12 +78,12 @@ public class PlayerMovement : MonoBehaviour
         {
             if (rb.linearVelocityX > 0.1f || rb.linearVelocityX < -0.1f)
             {
-                animator.SetInteger(state, 1);
+                animator.SetInteger(stateHash, 1);
                 animator.speed = rb.linearVelocity.magnitude / speed * 2;
             }
             else
             {
-                animator.SetInteger(state, 0);
+                animator.SetInteger(stateHash, 0);
             }
 
             isJumping = false;
@@ -75,11 +94,11 @@ public class PlayerMovement : MonoBehaviour
             if (!isJumping && rb.linearVelocity.y > 0f)
             {
                 isJumping = true;
-                animator.SetInteger(state, 2); 
+                animator.SetInteger(stateHash, 2); 
             }
             else if (rb.linearVelocity.y < 0f)
             {
-                animator.SetInteger(state, 3);
+                animator.SetInteger(stateHash, 3);
             }
         }
         
@@ -116,8 +135,10 @@ public class PlayerMovement : MonoBehaviour
 
     void PollInput()
     {
-        if (!isDead)
+        if (!isDead && !isAttacking && !isHurt)
         {
+            if (attackPolled) Attack();
+            
             stickY = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().y;
             stickX = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().x;
         }
@@ -192,10 +213,90 @@ public class PlayerMovement : MonoBehaviour
             isGrounded = false;
     }
 
-    public void PlayerDeath()
+    public void Death()
     {
+        GameManager.Instance.DecrementLives();
         isDead = true;
-        animator.SetTrigger("Death");
+        animator.SetBool(deadHash, true);
+        StartCoroutine(DeathAnimation());
     }
 
+    IEnumerator DeathAnimation()
+    {
+        yield return new WaitForSeconds(0.5f);
+        DeathPlane.instance.RespawnPlayer();
+        isDead = false;
+        animator.SetBool(deadHash, false);
+        if (GameManager.Instance.GetCurrentLives() > 0)
+        {
+            currentHealth = maxHealth;
+        }
+        else
+        {
+            GameManager.Instance.GameOver();
+        }
+    }
+
+    public void Attack()
+    {
+        isAttacking = true;
+        animator.SetTrigger(attackHash);
+        StartCoroutine(AttackAnimationDelay());
+    }
+
+    IEnumerator AttackAnimationDelay()
+    {
+        yield return new WaitForSeconds(0.5f);
+        isAttacking = false;
+        AttackDamage();
+    }
+
+    void AttackDamage()
+    {
+        RaycastHit2D hit;
+        
+        Vector2 dir = spriteRenderer.flipX ? Vector2.left : Vector2.right;
+    
+        if (stickX > 0)
+        {
+            hit = Physics2D.CircleCast(transform.position, 0.5f, dir, 0.5f);
+        }
+        else
+        {
+            hit = Physics2D.CircleCast(transform.position, 0.5f, dir, 0.5f);
+        }
+        
+        // Continue form here //////////////////////////////////////////////////////////////////////////////////////
+    }
+
+    public void PollAttack()
+    {
+        attackPolled = true;
+    }
+    
+    public void Hurt()
+    {
+        isHurt = true;
+        animator.SetTrigger(hurtHash);
+        StartCoroutine(HurtAnimationDelay());
+    }
+    
+    IEnumerator HurtAnimationDelay()
+    {
+        yield return new WaitForSeconds(0.5f);
+        isHurt = false;
+    }
+
+    public float GetCurrentHealth()
+    {
+        return currentHealth;
+    }
+
+    public float GetMaxHealth()
+    {
+        return maxHealth;
+    }
+    
+    
+    
 }

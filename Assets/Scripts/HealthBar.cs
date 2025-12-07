@@ -3,64 +3,20 @@ using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
+    [SerializeField] private GameObject character;
     Slider healthBar;
-    float maxHealth = 50f;
-
-    int maxLives = 3;
-    int currentLives;
+    ICombatant combatant => character.GetComponent<ICombatant>();
 
     void Start()
     {
         healthBar = GetComponentInChildren<Slider>();
-        healthBar.maxValue = maxHealth;
-        healthBar.value = maxHealth;
-
-        currentLives = maxLives;
+        healthBar.maxValue = combatant.GetMaxHealth();
+        healthBar.value = combatant.GetCurrentHealth();
     }
-
-    public void TakeDamage(float damageAmount)
+    
+    void Update()
     {
-        healthBar.value = Mathf.Clamp(healthBar.value - damageAmount, 0, maxHealth);
-
-        if (healthBar.value <= 0)
-        {
-            LoseLife();
-        }
+        healthBar.value = combatant.GetCurrentHealth();
     }
-
-    public void HealDamage(float healAmount)
-    {
-        healthBar.value = Mathf.Clamp(healthBar.value + healAmount, 0, maxHealth);
-    }
-
-    public void LoseLife()
-    {
-        currentLives--;
-        Debug.Log("Life lost, remaining lives: " + currentLives);
-
-        if (currentLives > 0)
-        {
-            ResetHealth();
-        }
-        else
-        {
-            GameOver();
-        }
-    }
-
-    void ResetHealth()
-    {
-        healthBar.value = maxHealth;
-    }
-
-    public int CurrentLives
-    {
-        get { return currentLives; }
-    }
-
-
-    void GameOver()
-    {
-        Debug.Log("Game over!");
-    }
+    
 }

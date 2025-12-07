@@ -13,10 +13,13 @@ public class GameManager : MonoBehaviour
 
     public float startTime = 120f; 
     private float currentTime;
+    
+    [SerializeField] private int maxLives = 3;
+    private int currentLives;
 
     private int score = 0;
 
-    public HealthBar playerHealthBar;
+    [SerializeField] private PlayerMovement playerMovement;
 
     void Awake()
     {
@@ -30,6 +33,8 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject); 
         }
+        
+        currentLives = maxLives;
     }
     void Start()
     {
@@ -64,15 +69,25 @@ public class GameManager : MonoBehaviour
         int seconds = Mathf.FloorToInt(currentTime % 60f);
         TimerText = $"Timer: {minutes:00}:{seconds:00}";
         ScoreText = $"Score: {score}";
-        LivesText = $"Lives: {playerHealthBar.CurrentLives}";
+        LivesText = $"Lives: {currentLives}";
     }
 
     public void DecrementLives()
     {
-        playerHealthBar.LoseLife();
+        currentLives--;
+    }
+
+    public int GetCurrentLives()
+    {
+        return currentLives;
+    }
+
+    public void GameOver()
+    {
+        SceneManager.LoadScene("GameOver");
     }
     
-    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         currentTime = startTime;
         UpdateUI();

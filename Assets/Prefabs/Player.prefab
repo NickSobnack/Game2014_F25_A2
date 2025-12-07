@@ -374,6 +374,7 @@ MonoBehaviour:
   maxSpeed: 10
   jumpForce: 4
   walkableInclineDegrees: 50
+  maxHealth: 50
   isGrounded: 0
   isJumping: 0
 --- !u!50 &4374198756065254912
@@ -767,3 +768,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51a0bc020bf101f46b66e61d34685e33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  character: {fileID: 3406434896976208033}
