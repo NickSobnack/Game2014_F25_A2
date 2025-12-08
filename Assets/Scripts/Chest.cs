@@ -24,6 +24,7 @@ public class Chest : MonoBehaviour
     void OpenChest()
     {
         isOpen = true;
+        GameManager.Instance.AddScore(10);
         sr.sprite = openSprite;
         col.enabled = false;
     }
