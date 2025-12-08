@@ -193,12 +193,12 @@ public class EnemyAI : MonoBehaviour, ICombatant
 
     public void Attack(ICombatant other)
     {
-        Debug.Log("enemy attacking player");
         other.Hurt(3);
     }
     
     public void Hurt(float damage = 10)
     {
+        Debug.Log("enemy hurt");
         currentHealth -= damage;
         if (currentHealth <= 0)
             Death();
@@ -206,7 +206,7 @@ public class EnemyAI : MonoBehaviour, ICombatant
     
     public void Death()
     {
-        Destroy(this.gameObject, 0.5f);
+        Destroy(this.gameObject);
     }
 
     public float GetCurrentHealth()

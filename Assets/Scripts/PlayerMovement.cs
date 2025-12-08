@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     [SerializeField] private float walkableInclineDegrees = 50f;
 
     private InputAction moveAction;
+    private InputAction attackAction;
     private Rigidbody2D rb;
     private Animator animator;
     private int stateHash;
@@ -54,12 +55,17 @@ public class PlayerMovement : MonoBehaviour, ICombatant
         hurtHash = Animator.StringToHash("Hurt");
         attackHash = Animator.StringToHash("Attack");
         moveAction = inputActions.FindAction("Move");
+        attackAction = inputActions.FindAction("Attack");
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
     }
     
     private void Update()
     {
+        if (!isDead && !isAttacking && !isHurt)
+        {
+            if (attackPolled || attackAction.triggered) Attack();
+        }
         AnimationStateController();
     }
     
@@ -75,7 +81,9 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     {
         animator.speed = 1;
         // Run, Idle
-        if (isGrounded)
+        if (isAttacking)
+            animator.speed = 0.5f;
+        else if (isGrounded)
         {
             if (rb.linearVelocityX > 0.1f || rb.linearVelocityX < -0.1f)
             {
@@ -138,8 +146,6 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     {
         if (!isDead && !isAttacking && !isHurt)
         {
-            if (attackPolled) Attack();
-            
             stickY = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().y;
             stickX = screenJoystick.InputDirection.x + moveAction.ReadValue<Vector2>().x;
         }
@@ -241,14 +247,15 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     public void Attack()
     {
         isAttacking = true;
-        animator.SetTrigger(attackHash);
+        animator.SetBool(attackHash, true);
         StartCoroutine(AttackAnimationDelay());
     }
 
     IEnumerator AttackAnimationDelay()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.3f);
         isAttacking = false;
+        animator.SetBool(attackHash, false);
         AttackDamage();
     }
 
@@ -259,12 +266,17 @@ public class PlayerMovement : MonoBehaviour, ICombatant
         filter.useTriggers = true;
         filter.layerMask = enemyMask;
         
-        RaycastHit2D[] hit = new RaycastHit2D[1];
+        RaycastHit2D[] hit = new RaycastHit2D[3];
         Vector2 dir = spriteRenderer.flipX ? Vector2.left : Vector2.right;
-        Physics2D.CircleCast(transform.position, 0.5f, dir, filter, hit, 0.5f);
-        
-        if (hit[0].collider != null)
-            hit[0].collider.GetComponent<ICombatant>().Hurt(5);
+        Physics2D.CircleCast(transform.position, 0.8f, dir, filter, hit, 0.5f);
+        for (int i = 0; i < hit.Length; i++)
+        {
+            if (hit[0].collider != null)
+            {
+                ICombatant combatant = hit[0].collider.transform.GetComponent<ICombatant>();
+                if (combatant != null) combatant.Hurt(5);
+            }
+        }
     }
 
     public void PollAttack()
@@ -275,7 +287,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     public void Hurt(float damage)
     {
         isHurt = true;
-        animator.SetTrigger(hurtHash);
+        animator.SetBool(hurtHash, true);
         currentHealth -= damage;
         if (currentHealth <= 0)
         {
@@ -290,6 +302,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     {
         yield return new WaitForSeconds(0.5f);
         isHurt = false;
+        animator.SetBool(hurtHash, false);
     }
 
     public float GetCurrentHealth()
