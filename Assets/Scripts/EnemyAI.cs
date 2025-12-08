@@ -180,15 +180,6 @@ public class EnemyAI : MonoBehaviour, ICombatant
             spriteRenderer.flipX = true;
     } 
     
-    // If player enters detection range, start chasing and records closest patrol point.
-    // Uses child collider as trigger for detection.
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
-        {
-           Attack(other.gameObject.GetComponent<ICombatant>());
-        }
-    }
 
     public void HandleDetectionColliderEnter(Collider2D other)
     {
@@ -202,6 +193,7 @@ public class EnemyAI : MonoBehaviour, ICombatant
 
     public void Attack(ICombatant other)
     {
+        Debug.Log("enemy attacking player");
         other.Hurt(3);
     }
     
@@ -226,16 +218,12 @@ public class EnemyAI : MonoBehaviour, ICombatant
     {
         return maxHealth;
     }
-    
-    // When player exits detection range, stop chasing.
-    private void OnTriggerExit2D(Collider2D other)
+
+    public void EndDetection()
     {
-        if (other.CompareTag("Player"))
-        {
-            player = null;
-            LOS = false;
-            isChasing = false;
-        }
+        player = null;
+        LOS = false;
+        isChasing = false;
     }
 
     private void OnDrawGizmos()
