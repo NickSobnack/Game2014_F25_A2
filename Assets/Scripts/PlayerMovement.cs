@@ -281,7 +281,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
                 ICombatant combatant = hit[0].collider.transform.GetComponent<ICombatant>();
                 if (combatant != null)
                 {
-                    combatant.Hurt(5);
+                    combatant.Hurt(10);
                     return;
                 }
             }
