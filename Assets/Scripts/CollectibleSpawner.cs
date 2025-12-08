@@ -7,7 +7,9 @@ public class CollectibleSpawner : MonoBehaviour
         LeftToRight,
         RightToLeft,
         DiagonalLeft,
-        DiagonalRight,
+        DiagonalRight, 
+        DownToUp,     
+        UpToDown
     }
 
     [Header("Spawn Settings")]
@@ -40,19 +42,21 @@ public class CollectibleSpawner : MonoBehaviour
                 case ClusterPattern.LeftToRight:
                     offset = new Vector3(spacing * i, 0f, 0f);
                     break;
-
                 case ClusterPattern.RightToLeft:
                     offset = new Vector3(-spacing * i, 0f, 0f);
                     break;
-
                 case ClusterPattern.DiagonalLeft:
                     offset = new Vector3(-1f, diagonalBend, 0f).normalized * (spacing * i);
                     break;
-
                 case ClusterPattern.DiagonalRight:
                     offset = new Vector3(1f, diagonalBend, 0f).normalized * (spacing * i);
                     break;
-
+                case ClusterPattern.DownToUp:   
+                    offset = new Vector3(0f, spacing * i, 0f);
+                    break;
+                case ClusterPattern.UpToDown:   
+                    offset = new Vector3(0f, -spacing * i, 0f);
+                    break;
             }
 
             Vector3 finalPos = transform.position + offset;
