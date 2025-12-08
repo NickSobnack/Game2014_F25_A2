@@ -367,11 +367,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4120456874488591639, guid: 911a80a228318cd448753c4f05a11234, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 183.45853
+      value: 183
       objectReference: {fileID: 0}
     - target: {fileID: 4120456874488591639, guid: 911a80a228318cd448753c4f05a11234, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.232801
+      value: 17
       objectReference: {fileID: 0}
     - target: {fileID: 4120456874488591639, guid: 911a80a228318cd448753c4f05a11234, type: 3}
       propertyPath: m_LocalPosition.z
@@ -24814,7 +24814,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4655136259639178135, guid: b2591a511a3a60945b293d79ff951765, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.4322886
+      value: -2.179491
       objectReference: {fileID: 0}
     - target: {fileID: 4655136259639178135, guid: b2591a511a3a60945b293d79ff951765, type: 3}
       propertyPath: m_LocalPosition.y
@@ -31548,8 +31548,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1527bd6d17c9c74d861958d8157a0bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  startTime: 120
   maxLives: 3
+  startTime: 120
 --- !u!4 &1759535850
 Transform:
   m_ObjectHideFlags: 0

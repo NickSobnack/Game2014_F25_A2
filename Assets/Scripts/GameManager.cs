@@ -95,6 +95,12 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene("GameOverScene");
     }
 
+    public void GameWon()
+    {
+        lastLevelIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene("GameWonScene");
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         StartLevel();
