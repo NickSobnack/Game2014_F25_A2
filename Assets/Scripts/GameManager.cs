@@ -10,15 +10,16 @@ public class GameManager : MonoBehaviour
     public string ScoreText { get; private set; }
     public string LivesText { get; private set; }
     public string TimerText { get; private set; }
+    public int lastLevelIndex { get; private set; }
 
-    public float startTime = 120f; 
-    private float currentTime;
-    
     [SerializeField] private int maxLives = 3;
+    public float startTime = 120f; 
+    private float currentTime; 
     private int currentLives;
-
     private int score = 0;
-    
+
+    public int GetScore() => score;
+
     void Awake()
     {
         // Singleton setup
@@ -48,13 +49,20 @@ public class GameManager : MonoBehaviour
         currentTime -= Time.deltaTime;
         currentTime = Mathf.Clamp(currentTime, 0, startTime);
 
+        if (currentTime <= 0)
+        {
+            GameOver();
+        }
+
         UpdateUI();
+
     }
 
     public void AddScore(int amount)
     {
         score += amount;
         UpdateUI();
+
     }
 
     public void UpdateUI()
@@ -69,6 +77,11 @@ public class GameManager : MonoBehaviour
     public void DecrementLives()
     {
         currentLives--;
+
+        if (currentLives <= 0)
+        {
+            GameOver();
+        }
     }
 
     public int GetCurrentLives()
@@ -78,9 +91,10 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        SceneManager.LoadScene("GameOver");
+        lastLevelIndex = SceneManager.GetActiveScene().buildIndex;
+        SceneManager.LoadScene("GameOverScene");
     }
-    
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         StartLevel();
@@ -97,4 +111,13 @@ public class GameManager : MonoBehaviour
             spawner.SpawnCluster();
         }
     }
+
+    public void ResetGameState()
+    {
+        currentLives = maxLives;
+        currentTime = startTime;
+        score = 0;
+        UpdateUI();
+    }
+
 }

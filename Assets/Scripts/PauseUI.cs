@@ -19,11 +19,13 @@ public class PauseUI : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         Time.timeScale = 1f; 
+        GameManager.Instance.ResetGameState();
     }
 
     private void OnHomeClicked()
     {
         SceneManager.LoadScene("MainMenuScene");
         Time.timeScale = 1f; 
+        GameManager.Instance.ResetGameState();
     }
 }

@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level3Scene.unity
     guid: 002d04e7d7c74d34cb2f7710bf902346
+  - enabled: 1
+    path: Assets/Scenes/GameOverScene.unity
+    guid: 098a9e77dadac7449890437f7e4fab0c
   m_configObjects:
     com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: 0803e0e12f64748469e25bb1870c82af, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
