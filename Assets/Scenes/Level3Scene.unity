@@ -127,6 +127,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 492933313}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PollAttack
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerMovement, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1374942225414721330, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -3286,6 +3314,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3014337387745214305, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
   m_PrefabInstance: {fileID: 492933311}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &492933313 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1559492740567651025, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
+  m_PrefabInstance: {fileID: 492933311}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492933314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf33acc9310080459593902c8adcac8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!1 &492933314 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3406434896976208033, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
@@ -18655,7 +18694,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4655136259639178135, guid: b2591a511a3a60945b293d79ff951765, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.8205323
+      value: 4.5677037
       objectReference: {fileID: 0}
     - target: {fileID: 4655136259639178135, guid: b2591a511a3a60945b293d79ff951765, type: 3}
       propertyPath: m_LocalPosition.y

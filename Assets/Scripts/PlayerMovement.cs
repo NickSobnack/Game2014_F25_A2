@@ -66,6 +66,8 @@ public class PlayerMovement : MonoBehaviour, ICombatant
         {
             if (attackPolled || attackAction.triggered) Attack();
         }
+
+        attackPolled = false;
         AnimationStateController();
     }
     
@@ -183,6 +185,9 @@ public class PlayerMovement : MonoBehaviour, ICombatant
             Gizmos.DrawWireSphere(groundPoint.position + new Vector3(backwardCheck.x, backwardCheck.y, 0) * 0.3f, 0.2f);
         else 
             Gizmos.DrawWireSphere(groundPoint.position + Vector3.down * 0.3f, 0.2f);
+        Vector3 dir = spriteRenderer.flipX ? Vector3.left : Vector3.right;
+        if (isAttacking)
+            Gizmos.DrawWireSphere(transform.position + dir * 0.8f, 1f);
     }
 
     private void HandleGroundCollision()
@@ -268,13 +273,17 @@ public class PlayerMovement : MonoBehaviour, ICombatant
         
         RaycastHit2D[] hit = new RaycastHit2D[3];
         Vector2 dir = spriteRenderer.flipX ? Vector2.left : Vector2.right;
-        Physics2D.CircleCast(transform.position, 0.8f, dir, filter, hit, 0.5f);
+        Physics2D.CircleCast(transform.position, 1f, dir, filter, hit, 0.8f);
         for (int i = 0; i < hit.Length; i++)
         {
             if (hit[0].collider != null)
             {
                 ICombatant combatant = hit[0].collider.transform.GetComponent<ICombatant>();
-                if (combatant != null) combatant.Hurt(5);
+                if (combatant != null)
+                {
+                    combatant.Hurt(5);
+                    return;
+                }
             }
         }
     }

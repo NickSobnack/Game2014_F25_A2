@@ -175,13 +175,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1228566294832315851, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: layerMask.m_Bits
       value: 192
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.data[0].x
@@ -189,15 +193,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.data[0].y
-      value: 3.13
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.data[1].x
-      value: 13
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.data[1].y
-      value: 3.13
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 1413992172815435988, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: patrolPoints.Array.data[2].x
@@ -211,13 +215,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bee
       objectReference: {fileID: 0}
+    - target: {fileID: 3630125332275548130, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: m_Constraints
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 4960778564211332740, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.24
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4960778564211332740, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.13
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4960778564211332740, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -249,6 +257,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4960778564211332740, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7402289097728911656, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7402289097728911656, guid: 6abfbbea9c6c53a4fb5cbf58a46ce25a, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -2552,6 +2568,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3253049384104992292, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3406434896976208033, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2569,6 +2589,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
+--- !u!114 &1210585254 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1559492740567651025, guid: a22b12bf852ee3b4abc7860cfda7f3f5, type: 3}
+  m_PrefabInstance: {fileID: 1210585253}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1547110520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caf33acc9310080459593902c8adcac8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!1 &1250231066
 GameObject:
   m_ObjectHideFlags: 0
@@ -3028,6 +3059,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1210585254}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PollAttack
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerMovement, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 408232006546646546, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1374942225414721330, guid: 6e44b4efa5b91fb469437fb93ed3a0a3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
