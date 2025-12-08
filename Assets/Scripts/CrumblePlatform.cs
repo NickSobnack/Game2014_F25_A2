@@ -13,7 +13,8 @@ public class CrumblePlatform : MonoBehaviour
     private Collider2D col;
     private Vector3 startPos;
 
-    private bool isCrumbling = false; 
+    private bool isCrumbling = false;
+    [SerializeField] private bool willRespawn = true;
 
     private void Start()
     {
@@ -52,8 +53,16 @@ public class CrumblePlatform : MonoBehaviour
 
         rb.bodyType = RigidbodyType2D.Dynamic;
         yield return new WaitForSeconds(0.5f);
-        yield return new WaitForSeconds(respawnTimer);
-        ResetPlatform();
+
+        if (willRespawn)
+        {
+            yield return new WaitForSeconds(respawnTimer);
+            ResetPlatform();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void ResetPlatform()
