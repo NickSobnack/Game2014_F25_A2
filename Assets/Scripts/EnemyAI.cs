@@ -206,6 +206,7 @@ public class EnemyAI : MonoBehaviour, ICombatant
     
     public void Death()
     {
+        SoundManager.instance.PlaySoundFX(4);
         Destroy(this.gameObject);
     }
 

@@ -27,5 +27,6 @@ public class Chest : MonoBehaviour
         GameManager.Instance.AddScore(10);
         sr.sprite = openSprite;
         col.enabled = false;
+        SoundManager.instance.PlaySoundFX(0);
     }
 }

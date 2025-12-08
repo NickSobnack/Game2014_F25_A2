@@ -140,6 +140,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
     {
         if (isGrounded && stickY > .7f && rb.linearVelocityY <= 0) // Higher than deadzone set under joystick settings.
         {
+            SoundManager.instance.PlaySoundFX(1);
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
     }
@@ -258,6 +259,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
 
     IEnumerator AttackAnimationDelay()
     {
+        SoundManager.instance.PlaySoundFX(2);
         yield return new WaitForSeconds(0.3f);
         isAttacking = false;
         animator.SetBool(attackHash, false);
@@ -282,6 +284,7 @@ public class PlayerMovement : MonoBehaviour, ICombatant
                 if (combatant != null)
                 {
                     combatant.Hurt(10);
+                    SoundManager.instance.PlaySoundFX(3);
                     return;
                 }
             }

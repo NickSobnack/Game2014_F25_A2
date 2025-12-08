@@ -17,6 +17,7 @@ public class Collectible : MonoBehaviour
             // To-add increment score
             GameManager gameManager = GameManager.Instance; 
             gameManager.AddScore(scoreValue);
+            SoundManager.instance.PlaySoundFX(0);
             Destroy(gameObject);
         }
     }

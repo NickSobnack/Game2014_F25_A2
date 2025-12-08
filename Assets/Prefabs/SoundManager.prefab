@@ -75,7 +75,12 @@ MonoBehaviour:
   - intro: {fileID: 8300000, guid: de026f78a3541234582795441129d447, type: 3}
     loop: {fileID: 8300000, guid: fd665f8bc5d8985468dafdc9f9a0dd38, type: 3}
     sampleRateDivisor: 4
-  oneShot: []
+  oneShot:
+  - {fileID: 8300000, guid: 064586e604ef75d4f89afafd1b0fd567, type: 3}
+  - {fileID: 8300000, guid: fd840d6fee14326468a2c76c31a61baa, type: 3}
+  - {fileID: 8300000, guid: 38d1dc64d99427943a840b004a639b84, type: 3}
+  - {fileID: 8300000, guid: e8c0289916f748847a16c46ac83a8801, type: 3}
+  - {fileID: 8300000, guid: 9d54479a857b3c14b849c6b46e3e5c4f, type: 3}
   sceneSongIndex: 0
   volSFX: 0.75
   volBGM: 0.25
